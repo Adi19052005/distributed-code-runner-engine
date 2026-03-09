@@ -1,0 +1,120 @@
+version: "3.9"
+
+services:
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    container_name: zookeeper
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    networks:
+      - code-runner-network
+
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    container_name: kafka
+    restart: unless-stopped
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+
+      # FIX 1: listeners
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+
+      # replication configs
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+
+      # memory optimization
+      KAFKA_HEAP_OPTS: "-Xmx256M -Xms128M"
+
+      # remove KafkaJS warning
+      KAFKAJS_NO_PARTITIONER_WARNING: "1"
+
+    networks:
+      - code-runner-network
+
+
+  backend:
+    image: itsadi1905/backendrunner:latest
+    container_name: backend
+    restart: unless-stopped
+    depends_on:
+      - kafka
+      - producer
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URI: mongodb+srv://adityasolunke23_db_user:wI1PcQHOTiRYlMcX@cluster0.vfyycfc.mongodb.net/?appName=Cluster0
+      JWT_SECRET: 81384a393d048fc619783f9a2c45b811
+      KAFKA_BROKER: kafka:9092
+      PRODUCER_URL: http://producer:5000
+    networks:
+      - code-runner-network
+
+
+  producer:
+    image: itsadi1905/kafka-producer:latest
+    container_name: producer
+    restart: unless-stopped
+    depends_on:
+      - kafka
+    ports:
+      - "5000:5000"   # FIX 2: expose producer API
+    environment:
+      KAFKA_BROKER: kafka:9092
+    networks:
+      - code-runner-network
+
+
+  execution-engine:
+    image: itsadi1905/execution-engine:latest
+    container_name: execution-engine
+    restart: unless-stopped
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_BROKER: kafka:9092
+    networks:
+      - code-runner-network
+
+
+  frontend:
+    image: itsadi1905/frontend-runner:latest
+    container_name: frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    networks:
+      - code-runner-network
+
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - code-runner-network
+
+
+networks:
+  code-runner-network:
+    driver: bridge
