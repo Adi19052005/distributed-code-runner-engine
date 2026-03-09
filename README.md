@@ -8,8 +8,6 @@ This system replicates the architecture used by **modern online judges and cloud
 
 # 🏗 System Design
 
-# 🏗 System Design
-
 <p align="center">
   <img src="https://drive.google.com/uc?export=view&id=1zFCvdPz7AeUinSFqlDSfx3poMt0wq54J" width="1000"/>
 </p>
