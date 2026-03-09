@@ -1,0 +1,346 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------
+THEME VARIABLES
+-------------------------------- */
+
+:root {
+  --color-accent: #6366f1;
+  --color-accent-dark: #4f46e5;
+  --color-accent-light: #a5b4fc;
+
+  --color-bg: #0f172a;
+  --color-bg-alt: #1e293b;
+
+  --color-text: #e2e8f0;
+  --color-card: rgba(15, 23, 42, 0.7);
+}
+
+/* --------------------------------
+GLOBAL RESET
+-------------------------------- */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------
+TYPOGRAPHY
+-------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+}
+
+code {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Monaco,
+    Inconsolata,
+    "Roboto Mono",
+    monospace;
+
+  font-size: 0.875rem;
+}
+
+/* --------------------------------
+SCROLLBAR
+-------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99,102,241,0.3);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99,102,241,0.5);
+}
+
+/* --------------------------------
+ANIMATIONS
+-------------------------------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s ease;
+}
+
+/* --------------------------------
+GLASS / CARD COMPONENT
+-------------------------------- */
+
+.glass,
+.card {
+  background: rgba(30, 41, 59, 0.7);
+
+  backdrop-filter: blur(10px);
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,0.06);
+
+  padding: 20px;
+}
+
+/* --------------------------------
+BUTTON SYSTEM
+-------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-dark);
+}
+
+.btn-secondary {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.btn-secondary:hover {
+  background: #475569;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #e2e8f0;
+}
+
+.btn-ghost:hover {
+  background: #334155;
+}
+
+/* --------------------------------
+EDITOR LAYOUT
+-------------------------------- */
+
+.editor-layout {
+  display: flex;
+  height: calc(100vh - 64px);
+}
+
+.editor-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.output-panel {
+  width: 380px;
+
+  border-left: 1px solid #334155;
+
+  background: #020617;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------
+EDITOR HEADER
+-------------------------------- */
+
+.editor-header {
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 20px;
+
+  background: var(--color-bg-alt);
+
+  border-bottom: 1px solid #334155;
+}
+
+.editor-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* --------------------------------
+OUTPUT CONSOLE
+-------------------------------- */
+
+.console-container {
+  height: 100%;
+
+  overflow-y: auto;
+
+  padding: 16px;
+
+  font-family: "JetBrains Mono", monospace;
+
+  font-size: 13px;
+}
+
+.console-stdout {
+  color: #22c55e;
+  margin-bottom: 8px;
+}
+
+.console-stderr {
+  color: #ef4444;
+}
+
+.console-info {
+  color: #38bdf8;
+}
+
+/* --------------------------------
+LANGUAGE SELECTOR
+-------------------------------- */
+
+.language-selector {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 14px;
+
+  background: #1e293b;
+
+  border-bottom: 1px solid #334155;
+}
+
+.language-selector select {
+  background: #020617;
+
+  color: #e2e8f0;
+
+  border: 1px solid #334155;
+
+  border-radius: 6px;
+
+  padding: 6px 10px;
+}
+
+/* --------------------------------
+SETTINGS PANEL
+-------------------------------- */
+
+.settings-panel {
+  position: fixed;
+
+  right: 0;
+  top: 0;
+
+  width: 380px;
+  height: 100vh;
+
+  background: #020617;
+
+  border-left: 1px solid #334155;
+
+  padding: 20px;
+
+  transform: translateX(100%);
+
+  transition: transform 0.25s ease;
+}
+
+.settings-panel.open {
+  transform: translateX(0);
+}
+
+/* --------------------------------
+FORM ELEMENTS
+-------------------------------- */
+
+input,
+textarea,
+select,
+button {
+  background: #334155;
+
+  color: #e2e8f0;
+
+  border-radius: 6px;
+
+  border: none;
+
+  outline: none;
+}
+
+/* --------------------------------
+RESPONSIVE
+-------------------------------- */
+
+@media (max-width: 900px) {
+
+  .output-panel {
+    display: none;
+  }
+
+  .editor-layout {
+    flex-direction: column;
+  }
+
+}

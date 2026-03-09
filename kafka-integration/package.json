@@ -1,0 +1,20 @@
+{
+  "name": "kafka-integration",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node producer.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4",
+    "fs": "^0.0.1-security",
+    "node": "^25.8.0",
+    "yargs": "^18.0.0"
+  }
+}
